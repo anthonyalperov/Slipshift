@@ -1,0 +1,14 @@
+SLIPSHIFT    /    WORLD TOUR
+
+Extract this ZIP before playing.
+
+PLAY
+Open Slipshift.html in a desktop browser. The game runs offline.
+Press A or D or use the left and right arrow keys to change lanes.
+Follow a car to build boost and dodge at the last moment.
+Choose World Tour and finish all four courses to unlock Crown Run.
+
+EDIT
+Open the Source folder in your editor. README.md explains how to
+run the development version, test the game and make a new offline copy.
+Your browser saves offline and hosted progress separately.

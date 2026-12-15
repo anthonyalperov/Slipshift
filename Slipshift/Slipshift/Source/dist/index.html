@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#110936">
+<title>Slipshift — World Tour</title>
+<meta name="description" content="Race through four courses, earn medals and beat Ace in Crown Run. A pixel-art arcade racer with daily challenges and local duels.">
+<link rel="icon" href="art/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="art/racer.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="race.js">
+<link rel="modulepreload" href="tour.js">
+<link rel="modulepreload" href="world.js">
+<link rel="modulepreload" href="sprites.js">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="update.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<defs>
+<symbol id="cup" viewBox="0 0 24 24">
+ <path fill="#ff9e17" d="M5 2H19V4H23V10H21V12H17V14H15V16H13V19H17V21H19V23H5V21H7V19H11V16H9V14H7V12H3V10H1V4H5ZM5 6H3V9H5V10H6V8H5ZM19 6V8H18V10H19V9H21V6Z" fill-rule="evenodd"/>
+ <path fill="#ffe441" d="M5 2H18V9H17V11H15V13H13V15H10V13H8V11H6V8H5ZM1 4H5V6H1ZM19 4H23V6H19ZM7 19H17V21H7ZM5 21H18V22H5Z"/>
+ <path fill="#fffbbd" d="M5 2H19V4H5ZM7 5H9V10H7ZM7 19H11V21H7Z"/>
+ <path fill="#c55b2e" d="M5 22H19V23H5ZM10 16H14V17H10Z"/>
+</symbol>
+<symbol id="coin" viewBox="0 0 24 24">
+ <path fill="#ff7f19" d="M7 1H17V3H20V6H22V18H20V21H17V23H7V21H4V18H2V6H4V3H7Z"/>
+ <path fill="#ffe941" d="M7 1H16V3H19V6H21V16H19V19H16V21H7V19H4V16H2V6H4V3H7Z"/>
+ <path fill="#ffaf0f" d="M8 4H15V6H18V16H15V18H8V16H6V6H8Z"/>
+ <path fill="#e77c19" d="M8 4H15V6H8V15H6V6H8Z"/><path fill="#fff787" d="M11 7H14V15H10V9H11Z"/>
+ <path fill="#fffde7" d="M7 1H14V3H7ZM4 3H7V6H4Z"/>
+</symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor"/><path d="M15 8Q19 12 15 16M18 4.5Q25.5 12 18 19.5" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path fill="currentColor" d="M1 9H5L11 4V20L5 15H1Z"/><path stroke="currentColor" stroke-width="2.8" d="M15 9L22 16M22 9L15 16"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5L8 2H16L19 5V10L14 15V16H10V13L15 8V6H9V9H5ZM10 18H14V22H10Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.5" d="M5 5L19 19M19 5L5 19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M10 1H22L14 10H20L5 24L10 14H3Z"/></symbol>
+<symbol id="flag" viewBox="0 0 28 24">
+ <path fill="#9995da" d="M6 2H8L4 23H1Z"/><path fill="#f9f5ff" d="M7 2H27L23 18H3Z"/>
+ <path fill="#281c46" transform="translate(7 2) skewX(-14)" d="M0 0H5V4H0ZM10 0H15V4H10ZM5 4H10V8H5ZM15 4H20V8H15ZM0 8H5V12H0ZM10 8H15V12H10ZM5 12H10V16H5ZM15 12H20V16H15Z"/>
+</symbol>
+<symbol id="auto" viewBox="0 0 36 24" shape-rendering="crispEdges">
+ <path fill="#090b2b" d="M2 11H7L12 5H25L30 11H34V21H2Z"/>
+ <path fill="#159af7" d="M1 12L8 10L12 5H25L30 10H34V19H1Z"/>
+ <path fill="#59edff" d="M1 12L8 10L12 5H25L30 10L34 11V13H1Z"/>
+ <path fill="#26204b" d="M11 10L14 6H19V10ZM21 6H24L27 10H21Z"/>
+ <path fill="#fffcd6" d="M1 13H6V15H1ZM13 5H24V6H13Z"/><path fill="#acfbff" d="M14 16H22V17H14Z"/>
+ <path fill="#0951a3" d="M1 18H34V19H1Z"/><path fill="#ff3e60" d="M31 12H35V15H31Z"/>
+ <path fill="#080825" d="M5 16H7V14H11V16H13V20H11V22H7V20H5ZM23 16H25V14H29V16H31V20H29V22H25V20H23Z"/>
+ <path fill="#ddebff" d="M7 17H11V20H7ZM25 17H29V20H25Z"/>
+</symbol>
+<symbol id="day" viewBox="0 0 26 26">
+ <path fill="#6d5a9e" d="M2 5H24V24H2Z"/><path fill="#ecefff" d="M2 5H24V22H2Z"/>
+ <path fill="#ff455d" d="M2 4H24V10H2Z"/><path fill="#ff92ab" d="M2 4H24V6H2Z"/>
+ <path fill="#382b65" d="M5 5H10V8H5ZM16 5H21V8H16Z"/>
+ <path fill="white" d="M6 2H9V7H6ZM17 2H20V7H17Z"/>
+ <path fill="#49357c" d="M5 12H8V15H5ZM10 12H13V15H10ZM5 17H8V20H5ZM10 17H13V20H10Z"/>
+ <path fill="#ed8c16" d="M20 11L22 16H27L23 19L24 25L20 22L15 25L16 19L13 16H18Z"/>
+ <path fill="#ffdf32" d="M20 11L22 16H26L22 18L23 23L20 20L17 23L18 18L14 16H18Z"/>
+</symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M4 2L22 12L4 22Z" fill="currentColor"/></symbol>
+<symbol id="steer" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.8" fill="none" d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM2 10H22M12 10V22M5 11L11 16H13L19 11"/></symbol>
+<symbol id="globe" viewBox="0 0 26 26">
+ <path fill="#156aea" d="M8 1H18V3H21V5H23V8H25V18H23V21H21V23H18V25H8V23H5V21H3V18H1V8H3V5H5V3H8Z"/>
+ <path fill="#26dcff" d="M8 1H17V3H20V5H22V8H23V17H20V20H17V22H6V20H4V17H2V8H4V5H6V3H8Z"/>
+ <path fill="#4ca952" d="M5 6H10V5H14V9H10V12H6V10H3V8H5ZM8 13H14V15H17V19H14V23H10V20H8V17H6V14H8ZM19 5H21V8H24V14H21V11H17V8H19Z"/>
+ <path fill="#affc4a" d="M5 5H9V4H13V7H9V10H6V9H3V8H5ZM8 12H13V14H16V17H12V20H10V17H8V16H6V13H8ZM19 5H21V8H23V10H18V8H19Z"/>
+ <path fill="#fffef3" d="M8 1H16V3H8ZM5 3H8V5H5ZM3 6H5V8H3Z"/>
+</symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path fill="#49ffbe" d="M1 16L12 9L23 16V22L12 15L1 22ZM1 7L12 0L23 7V12L12 5L1 12Z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 0L22 4V13L18 20L12 24L6 20L2 13V4Z" fill="#a4fcff"/><path d="M12 3L19 6V13L16 18L12 21L8 18L5 13V6Z" fill="#247de0"/><path fill="#2cf6ff" d="M12 3L19 6V13L16 18L12 21Z"/></symbol>
+<symbol id="magnet" viewBox="0 0 24 24"><path fill="#ff419f" d="M2 8H9V15L11 17H13L15 15V8H22V17L16 23H8L2 17Z"/><path fill="white" d="M2 1H9V6H2ZM15 1H22V6H15Z"/></symbol>
+<symbol id="fire" viewBox="0 0 24 24"><path fill="#ff6322" d="M3 17V9L7 12L10 7L11 0L17 5V10L21 7V18L16 23H8Z"/><path fill="#ffe842" d="M7 18V15L10 16L13 9L17 15V19L14 23H10Z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M10 1H14L16 8H23V12L18 15L20 23H16L12 20L8 23H4L6 15L1 12V8H8Z"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1 2H23V22H1ZM3 4V7H6V4ZM3 10V13H6V10ZM3 16V19H6V16ZM18 4V7H21V4ZM18 10V13H21V10ZM18 16V19H21V16ZM9 7V17L16 12Z"/></symbol>
+<symbol id="crown" viewBox="0 0 28 24">
+ <path fill="#b24d21" d="M1 5H5V7H7V9H9V7H11V4H13V2H16V4H18V7H20V9H22V7H24V5H27V12H25V18H24V23H4V18H3V12H1Z"/>
+ <path fill="#ffcf22" d="M1 3H5V6H7V8H10V5H12V2H16V5H18V8H21V6H23V3H27V9H25V14H23V17H5V14H3V9H1ZM5 18H23V21H5Z"/>
+ <path fill="#ffffae" d="M1 3H5V6H1ZM12 1H16V4H12ZM23 3H27V6H23ZM5 18H18V19H5ZM5 12H8V14H5Z"/>
+ <path fill="#ed2766" d="M13 8H15V10H17V13H15V15H13V13H11V10H13Z"/><path fill="white" d="M13 9H15V11H13Z"/>
+</symbol>
+</defs></svg>
+<main id="game" inert data-mode="home" aria-label="Slipshift racing game">
+ <section id="menu" aria-label="Main menu">
+  <picture id="covers">
+   <source media="(max-aspect-ratio: 4/5)" srcset="art/mobile.png">
+   <img id="cover" src="art/expressway.png" fetchpriority="high" alt="">
+  </picture>
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="skyFX" aria-hidden="true"></canvas>
+  <h1><picture><source media="(max-aspect-ratio: 4/5)" srcset="art/compact.svg"><img src="art/logo.svg" alt="Slipshift" fetchpriority="high"></picture></h1>
+  <div id="menuActions">
+   <div class="home-row">
+    <button type="button" class="action side" id="garage"><i><svg class="icon car-icon"><use href="#auto"/></svg><span>Garage</span></i></button>
+    <button type="button" class="action gold play" id="start"><i><svg class="icon"><use href="#play"/></svg><span>Play</span></i></button>
+    <button type="button" class="action side" id="tour"><i><svg class="icon"><use href="#globe"/></svg><span>World Tour</span></i></button>
+   </div>
+   <div class="hint"><span class="keys"><kbd>←</kbd><kbd>→</kbd><em>or</em><kbd>A</kbd><kbd>D</kbd> to steer</span><span class="taps">Tap left or right to steer</span></div>
+  </div>
+ </section>
+ <canvas id="road" hidden aria-label="The expressway. Move left and right to avoid traffic." role="img"></canvas>
+ <div id="hud" hidden>
+  <div class="distance"><span id="runKind">Score</span><strong id="points">0</strong></div>
+  <div class="mid"><span id="timer"></span><div id="rival" hidden></div></div>
+  <div id="lap" hidden><div id="lapLine"><span id="lapBar"></span><i id="bestDot" hidden></i></div><div id="lapInfo"></div></div>
+  <div id="stage" hidden></div>
+  <div id="powers">
+   <div id="guarded" hidden><svg class="icon"><use href="#shield"/></svg></div>
+   <div id="attract" hidden><svg class="icon"><use href="#magnet"/></svg><span></span></div>
+   <div id="combo" hidden><svg class="icon"><use href="#fire"/></svg><span></span><i></i></div>
+  </div>
+  <div id="tip"></div>
+  <div id="video" hidden><b>Replay</b><button id="rate">1x</button><button id="exit">End replay</button></div>
+  <div class="meters">
+   <div id="speed"><b id="speedNum">92</b><small>km/h</small></div>
+   <div id="power"><label for="boost"><svg class="icon"><use href="#bolt"/></svg><span id="powerLabel">Boost</span></label><div id="boost" role="progressbar" aria-label="Boost" aria-valuemin="0" aria-valuemax="100"><div></div></div></div>
+   <div id="earn"><svg class="icon"><use href="#coin"/></svg><b id="raceCoins">0</b></div>
+  </div>
+ </div>
+ <header>
+  <div id="records">
+   <button class="record" id="career" aria-label="Records and achievements" title="Records and achievements"><svg class="icon"><use href="#cup"/></svg><span>Best</span><b id="best">0</b></button>
+   <div class="record"><svg class="icon"><use href="#coin"/></svg><b id="cash">0</b></div>
+  </div>
+  <div id="utilities">
+   <button class="mini" id="daily" aria-label="Daily Run" title="Daily Run"><svg class="icon"><use href="#day"/></svg><span>Daily Run</span></button>
+   <button class="mini" id="volume" aria-label="Mute sound" title="Mute sound"><svg class="icon"><use href="#loud"/></svg></button>
+   <button class="mini" id="guide" aria-label="How to play" title="How to play"><svg class="icon"><use href="#help"/></svg></button>
+   <button class="mini" id="stop" aria-label="Pause" title="Pause" hidden><svg class="icon"><use href="#pause"/></svg></button>
+  </div>
+ </header>
+ <dialog id="panel" aria-labelledby="panelTitle">
+  <div class="popup">
+   <button id="close" class="mini" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+   <div id="content"></div>
+  </div>
+ </dialog>
+ <div id="toast" role="status"></div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
