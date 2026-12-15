@@ -32,7 +32,7 @@ An endless runner arcade driving game inspired by *Subway Surfers*. Dodge oncomi
 ##  Getting Started
 
 ### Prerequisites
-* [List your engine/runtime here, e.g., Unity 2022.3 LTS / Godot 4.x / Node.js v18+]
+A basic laptop will do it, yes even a chromebook.
 
 ### Installation & Running Locally
 
